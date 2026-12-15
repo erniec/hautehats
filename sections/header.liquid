@@ -1,0 +1,70 @@
+{% liquid
+  assign menu = section.settings.menu
+  assign brand_name = settings.brand_name | default: shop.name
+  assign pronunciation = settings.brand_pronunciation
+%}
+<header class="site-header">
+  <div class="page-width header-inner">
+    <div class="mobile-menu-area">
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="MobileMenu" data-menu-toggle>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"></path></svg>
+      </button>
+    </div>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      {% if menu != blank %}
+        <ul class="nav-list">
+          {% for link in menu.links %}
+            <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <ul class="nav-list">
+          <li><a href="{{ routes.all_products_collection_url }}">Shop all</a></li>
+          <li><a href="{{ routes.root_url }}#our-story">Our story</a></li>
+        </ul>
+      {% endif %}
+    </nav>
+    <a class="header-brand" href="{{ routes.root_url }}" aria-label="{{ brand_name | escape }} home">
+      {{ brand_name | escape }}
+      {% if pronunciation != blank %}<span>{{ pronunciation | escape }}</span>{% endif %}
+    </a>
+    <div class="header-actions">
+      {% if shop.customer_accounts_enabled %}
+        <a class="header-action" href="{{ routes.account_url }}" aria-label="Account">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 20c.7-4.1 3.2-6.2 7.5-6.2s6.8 2.1 7.5 6.2"></path></svg>
+        </a>
+      {% endif %}
+      <a class="header-action" href="{{ routes.cart_url }}" aria-label="Shopping bag, {{ cart.item_count }} items">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
+        {% if cart.item_count > 0 %}<span class="cart-count">{{ cart.item_count }}</span>{% endif %}
+      </a>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="MobileMenu" aria-label="Mobile navigation">
+    {% if menu != blank %}
+      <ul class="nav-list">
+        {% for link in menu.links %}
+          <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <ul class="nav-list">
+        <li><a href="{{ routes.all_products_collection_url }}">Shop all</a></li>
+        <li><a href="{{ routes.root_url }}#our-story">Our story</a></li>
+      </ul>
+    {% endif %}
+  </nav>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu"
+    }
+  ]
+}
+{% endschema %}

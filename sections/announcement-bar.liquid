@@ -1,0 +1,28 @@
+{% if section.settings.text != blank %}
+  <aside class="announcement-bar" role="region" aria-label="Announcement">
+    <p>{{ section.settings.text | escape }}</p>
+    {% if section.settings.dismissible %}
+      <button class="announcement-bar__close" type="button" aria-label="Close announcement" data-dismiss-announcement>&times;</button>
+    {% endif %}
+  </aside>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Message",
+      "default": "A little extra sparkle. Free shipping on orders over $75."
+    },
+    {
+      "type": "checkbox",
+      "id": "dismissible",
+      "label": "Allow customers to dismiss",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

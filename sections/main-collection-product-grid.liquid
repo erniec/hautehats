@@ -1,0 +1,80 @@
+<section>
+  <header class="collection-header">
+    <div class="page-width">
+      {% if section.settings.eyebrow != blank %}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+      <h1>{{ collection.title | escape }}</h1>
+      {% if collection.description != blank %}<div>{{ collection.description }}</div>{% endif %}
+    </div>
+  </header>
+  <div class="page-width">
+    {% paginate collection.products by section.settings.products_per_page %}
+      <div class="collection-toolbar">
+        <p>{{ collection.products_count }} {{ collection.products_count | pluralize: 'style', 'styles' }}</p>
+        {% if collection.sort_options.size > 0 %}
+          <label class="visually-hidden" for="SortBy-{{ section.id }}">Sort products</label>
+          <select id="SortBy-{{ section.id }}" data-sort-by>
+            {% for option in collection.sort_options %}
+              <option value="{{ option.value | escape }}" {% if option.value == collection.sort_by %}selected{% endif %}>{{ option.name | escape }}</option>
+            {% endfor %}
+          </select>
+        {% endif %}
+      </div>
+      {% if collection.products_count > 0 %}
+        <div class="product-grid">
+          {% for product in collection.products %}
+            {% assign color_index = forloop.index | modulo: 4 %}
+            {% case color_index %}
+              {% when 1 %}{% assign placeholder_color = 'rose' %}
+              {% when 2 %}{% assign placeholder_color = 'cream' %}
+              {% when 3 %}{% assign placeholder_color = 'plum' %}
+              {% else %}{% assign placeholder_color = 'red' %}
+            {% endcase %}
+            {% render 'product-card', product: product, placeholder_color: placeholder_color %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-cart">
+          <h2>Our shelves are getting dressed.</h2>
+          <p>Add products to this collection in Shopify, then they will appear here.</p>
+          <a class="button button--outline" href="{{ routes.all_products_collection_url }}">Browse all styles</a>
+        </div>
+      {% endif %}
+      {% if paginate.pages > 1 %}
+        <nav class="pagination" role="navigation" aria-label="Pagination">
+          {% if paginate.previous %}<a href="{{ paginate.previous.url }}" aria-label="Previous page">&larr;</a>{% endif %}
+          {% for part in paginate.parts %}
+            {% if part.is_link %}
+              <a href="{{ part.url }}">{{ part.title }}</a>
+            {% else %}
+              <span class="{% if part.title == paginate.current_page %}current{% endif %}">{{ part.title }}</span>
+            {% endif %}
+          {% endfor %}
+          {% if paginate.next %}<a href="{{ paginate.next.url }}" aria-label="Next page">&rarr;</a>{% endif %}
+        </nav>
+      {% endif %}
+    {% endpaginate %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Find your festive"
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 8,
+      "max": 32,
+      "step": 4,
+      "default": 16
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,73 @@
+<footer class="site-footer">
+  <div class="page-width">
+    <div class="footer-main">
+      <div>
+        <a class="footer-brand" href="{{ routes.root_url }}">
+          {{ settings.brand_name | default: shop.name | escape }}
+          {% if settings.brand_pronunciation != blank %}<span>{{ settings.brand_pronunciation | escape }}</span>{% endif %}
+        </a>
+        <p class="footer-copy">{{ section.settings.tagline | escape }}</p>
+      </div>
+      <div class="footer-column">
+        <h2>Explore</h2>
+        {% if section.settings.shop_menu != blank %}
+          <ul>
+            {% for link in section.settings.shop_menu.links %}
+              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <ul>
+            <li><a href="{{ routes.all_products_collection_url }}">Shop all</a></li>
+            <li><a href="{{ routes.root_url }}#our-story">Our story</a></li>
+          </ul>
+        {% endif %}
+      </div>
+      <div class="footer-column">
+        <h2>Need a hand?</h2>
+        {% if section.settings.help_menu != blank %}
+          <ul>
+            {% for link in section.settings.help_menu.links %}
+              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <ul>
+            {% for policy in shop.policies %}
+              {% if policy != blank %}<li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>{% endif %}
+            {% endfor %}
+            <li><a href="mailto:{{ shop.email | escape }}">Contact us</a></li>
+          </ul>
+        {% endif %}
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ settings.brand_name | default: shop.name | escape }}</p>
+      <p>Made for your most wonderful time of the year.</p>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "Holiday headwear, with a little more haute."
+    },
+    {
+      "type": "link_list",
+      "id": "shop_menu",
+      "label": "Shop links"
+    },
+    {
+      "type": "link_list",
+      "id": "help_menu",
+      "label": "Help links"
+    }
+  ]
+}
+{% endschema %}

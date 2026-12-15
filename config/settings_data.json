@@ -1,0 +1,14 @@
+{
+  "current": {
+    "brand_name": "Haute Hats",
+    "brand_pronunciation": "Hottie hats",
+    "announcement_text": "A little extra sparkle. Free shipping on orders over $75."
+  },
+  "presets": {
+    "Haute Hats": {
+      "brand_name": "Haute Hats",
+      "brand_pronunciation": "Hottie hats",
+      "announcement_text": "A little extra sparkle. Free shipping on orders over $75."
+    }
+  }
+}

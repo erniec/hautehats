@@ -1,0 +1,25 @@
+{
+  "accessibility": {
+    "skip_to_text": "Skip to content",
+    "close": "Close",
+    "menu": "Menu",
+    "cart": "Shopping bag"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to bag",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "quantity": "Quantity",
+      "choose_option": "Choose an option"
+    }
+  },
+  "cart": {
+    "title": "Your bag",
+    "checkout": "Checkout",
+    "continue_shopping": "Keep shopping",
+    "empty": "Your bag is looking a little lonely.",
+    "subtotal": "Subtotal",
+    "shipping_note": "Shipping and discounts are calculated at checkout."
+  }
+}

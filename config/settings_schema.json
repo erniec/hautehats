@@ -1,0 +1,48 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Haute Hats",
+    "theme_author": "Haute Hats",
+    "theme_version": "1.0.0",
+    "theme_documentation_url": "https://help.shopify.com/en/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/en"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "text",
+        "id": "brand_name",
+        "label": "Brand name",
+        "default": "Haute Hats"
+      },
+      {
+        "type": "text",
+        "id": "brand_pronunciation",
+        "label": "Brand pronunciation",
+        "default": "Hottie hats"
+      },
+      {
+        "type": "text",
+        "id": "announcement_text",
+        "label": "Announcement",
+        "default": "A little extra sparkle. Free shipping on orders over $75."
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "url",
+        "id": "instagram_url",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "tiktok_url",
+        "label": "TikTok"
+      }
+    ]
+  }
+]
